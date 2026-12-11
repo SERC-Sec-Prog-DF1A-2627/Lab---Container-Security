@@ -1,0 +1,13 @@
+.venv/
+.lab/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+evidence/live/

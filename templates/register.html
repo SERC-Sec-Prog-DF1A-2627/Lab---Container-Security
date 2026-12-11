@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Register | SecureNotes{% endblock %}
+{% block main %}
+<h1>Register</h1>
+<p>Use fictional details. The lab username uses 3–32 letters, digits or underscores.</p>
+<form method="post">
+  {% include '_csrf.html' %}
+  <label for="username">Username</label>
+  <input id="username" name="username" value="{{ username | default('') }}" autocomplete="username">
+  <label for="password">Password (15–128 characters)</label>
+  <input id="password" name="password" type="password" autocomplete="new-password">
+  <button type="submit">Register</button>
+</form>
+{% endblock %}

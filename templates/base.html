@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SecureNotes{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('index') }}">SecureNotes</a>
+    <nav aria-label="Account">
+      {% if session.get('user_id') %}
+      <a href="{{ url_for('notes') }}">My notes</a>
+      <form action="{{ url_for('logout') }}" method="post">
+        {% include '_csrf.html' %}
+        <button type="submit">Log out</button>
+      </form>
+      {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My notes | SecureNotes{% endblock %}
+{% block main %}
+<h1>My notes</h1>
+<ul>
+  {% for note in notes %}
+  <li><a href="{{ url_for('view_note', note_id=note['id']) }}">{{ note['title'] }}</a></li>
+  {% else %}
+  <li>You have no notes yet.</li>
+  {% endfor %}
+</ul>
+<h2>Create a note</h2>
+<form method="post">
+  {% include '_csrf.html' %}
+  {% include '_fields.html' %}
+  <button type="submit">Save note</button>
+</form>
+{% endblock %}

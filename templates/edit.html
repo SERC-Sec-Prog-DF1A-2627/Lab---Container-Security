@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Edit note | SecureNotes{% endblock %}
+{% block main %}
+<h1>Edit note</h1>
+<form method="post">
+  {% include '_csrf.html' %}
+  {% include '_fields.html' %}
+  <button type="submit">Save changes</button>
+</form>
+{% endblock %}

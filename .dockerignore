@@ -1,0 +1,12 @@
+# Starter rule: keep the build context restricted to the app.
+**
+!requirements.txt
+!app.py
+!config.py
+!database.py
+!security.py
+!schema.sql
+!templates/
+!templates/**
+!static/
+!static/**
